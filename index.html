@@ -3,106 +3,191 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CashAdda Pro</title>
+    <title>CashAdda Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        /* --- APP THEME (Dark Premium) --- */
+        /* --- PREMIUM DARK THEME --- */
         :root {
-            --primary: #FF9800; /* Orange */
-            --bg: #121212;
-            --card: #1e1e1e;
+            --bg: #09090b;
+            --surface: #18181b;
+            --primary: #6366f1; /* Indigo */
+            --accent: #ec4899;  /* Pink */
             --text: #ffffff;
-            --green: #00E676;
+            --text-gray: #a1a1aa;
+            --success: #22c55e;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
         }
 
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
         body {
-            font-family: 'Roboto', sans-serif;
+            font-family: 'Poppins', sans-serif;
             background-color: var(--bg);
-            color: var(--text); margin: 0; padding: 0;
-            user-select: none; -webkit-tap-highlight-color: transparent;
+            color: var(--text);
+            margin: 0; padding: 0;
+            overflow: hidden; /* Hide scroll for body, allow in app-container */
         }
 
         .app-container {
             width: 100%; height: 100vh;
             display: flex; flex-direction: column;
-            overflow-y: auto; background: var(--bg);
+            overflow-y: auto;
+            background: radial-gradient(circle at top right, #1e1b4b, #09090b);
         }
 
-        /* --- AUTH SCREEN --- */
+        /* --- AUTH SCREEN (Login/Register) --- */
         #auth-screen {
-            padding: 30px; height: 100%;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             display: flex; flex-direction: column;
             justify-content: center; align-items: center;
-            background: linear-gradient(180deg, #121212 0%, #252525 100%);
+            background: #000 url('https://img.freepik.com/free-vector/dark-gradient-background-with-copy-space_79603-1627.jpg') center/cover;
+            z-index: 2000; padding: 30px;
         }
-        .logo-box i { font-size: 60px; color: var(--primary); margin-bottom: 10px; }
+        .glass-panel {
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(15px);
+            padding: 30px; border-radius: 24px; border: 1px solid var(--border);
+            width: 100%; text-align: center; box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        .input-box {
+            background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+            border-radius: 12px; padding: 15px; width: 100%; color: white;
+            margin-bottom: 12px; font-size: 15px; outline: none; transition: 0.3s;
+        }
+        .input-box:focus { border-color: var(--primary); background: rgba(255,255,255,0.12); }
         
-        .input-field {
-            width: 100%; padding: 15px; margin: 8px 0;
-            background: #2c2c2c; border: 1px solid #333;
-            border-radius: 10px; color: white; font-size: 16px;
-            outline: none; box-sizing: border-box;
+        .btn-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white; border: none; padding: 16px; width: 100%;
+            border-radius: 12px; font-weight: 600; font-size: 16px;
+            cursor: pointer; margin-top: 10px; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transition: transform 0.2s;
         }
-        
-        .btn-main {
-            width: 100%; padding: 15px; margin-top: 20px;
-            background: var(--primary); color: white;
-            border: none; border-radius: 10px;
-            font-size: 18px; font-weight: bold; cursor: pointer;
-            box-shadow: 0 4px 10px rgba(255, 152, 0, 0.3);
-        }
-        .toggle-link { margin-top: 20px; color: #aaa; font-size: 14px; cursor: pointer; }
-        .toggle-link span { color: var(--primary); font-weight: bold; }
+        .btn-gradient:active { transform: scale(0.97); }
 
-        /* --- DASHBOARD --- */
-        #dashboard { display: none; padding-bottom: 80px; }
+        /* --- MAIN APP LAYOUT --- */
+        #main-app { display: none; padding-bottom: 90px; } /* Space for Bottom Nav */
 
+        /* Header */
         .header {
-            padding: 20px; background: #1e1e1e; border-bottom: 1px solid #333;
+            padding: 20px 24px;
             display: flex; justify-content: space-between; align-items: center;
+            background: rgba(9, 9, 11, 0.8); backdrop-filter: blur(10px);
+            position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border);
         }
-        
+        .user-avatar {
+            width: 40px; height: 40px; border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; font-size: 18px;
+        }
+
+        /* Balance Card (ATM Style) */
         .balance-card {
-            background: linear-gradient(135deg, #FF9800, #F57C00);
-            margin: 20px; padding: 25px; border-radius: 15px;
-            text-align: center; box-shadow: 0 5px 15px rgba(245, 124, 0, 0.3);
+            margin: 24px; padding: 25px;
+            background: linear-gradient(135deg, #4f46e5, #9333ea);
+            border-radius: 24px; position: relative; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.4);
         }
+        .balance-card::before {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 60%);
+            transform: rotate(45deg);
+        }
+        .balance-amount { font-size: 36px; font-weight: 700; margin: 5px 0 15px 0; }
+        .withdraw-btn {
+            background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3);
+            color: white; padding: 8px 16px; border-radius: 50px; font-size: 13px; font-weight: 600;
+        }
+
+        /* Section Titles */
+        .section-title {
+            padding: 0 24px; margin-bottom: 15px;
+            font-size: 14px; font-weight: 600; letter-spacing: 1px;
+            color: var(--text-gray); text-transform: uppercase;
+        }
+
+        /* Task Cards */
+        .task-list { padding: 0 24px; }
+        .task-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 16px; padding: 16px; margin-bottom: 12px;
+            display: flex; align-items: center; transition: 0.2s;
+        }
+        .task-card:active { background: #27272a; transform: scale(0.98); }
         
+        .task-icon {
+            width: 50px; height: 50px; border-radius: 12px;
+            background: rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: center;
+            font-size: 24px; margin-right: 16px; flex-shrink: 0;
+        }
+        .task-info h4 { margin: 0 0 4px 0; font-size: 15px; font-weight: 600; }
+        .task-info p { margin: 0; font-size: 12px; color: var(--text-gray); }
+        .task-reward {
+            margin-left: auto; background: rgba(34, 197, 94, 0.15); color: var(--success);
+            padding: 6px 12px; border-radius: 8px; font-weight: 700; font-size: 14px;
+        }
+
+        /* --- BOTTOM NAVIGATION (Real App Feel) --- */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; width: 100%; height: 70px;
+            background: #09090b; border-top: 1px solid var(--border);
+            display: flex; justify-content: space-around; align-items: center;
+            z-index: 1000; padding-bottom: 5px;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            color: var(--text-gray); font-size: 10px; font-weight: 500; width: 60px;
+        }
+        .nav-item i { font-size: 22px; margin-bottom: 4px; transition: 0.2s; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item.active i { transform: translateY(-2px); }
+
+        /* Pages (Controlled by Nav) */
+        .page-section { display: none; animation: fadeIn 0.3s; }
+        .page-section.active-page { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Referral Card */
         .refer-card {
-            background: #252525; margin: 0 20px 20px; padding: 20px;
-            border-radius: 15px; border: 1px solid #333; text-align: center;
+            background: linear-gradient(45deg, #18181b, #27272a);
+            margin: 24px; padding: 24px; border-radius: 20px; border: 1px solid var(--border);
+            text-align: center;
         }
-        .refer-code-box {
-            background: #121212; padding: 10px; margin: 10px 0;
-            border: 1px dashed #555; font-family: monospace; font-size: 18px; 
-            letter-spacing: 2px; color: var(--primary);
-        }
-
-        .task-item {
-            background: var(--card); margin: 10px 20px; padding: 15px;
-            border-radius: 12px; display: flex; align-items: center;
-            border-bottom: 1px solid #333;
-        }
-        .reward-badge {
-            background: rgba(0, 230, 118, 0.1); color: var(--green);
-            padding: 5px 10px; border-radius: 5px; font-weight: bold; margin-left: auto;
+        .ref-code {
+            background: #000; padding: 12px; border-radius: 10px; border: 1px dashed var(--text-gray);
+            font-family: monospace; font-size: 18px; color: var(--accent); margin: 15px 0; letter-spacing: 2px;
         }
 
-        /* WITHDRAWAL MODAL */
+        /* Withdrawal Modal */
         #withdraw-modal {
-            position: fixed; bottom: -100%; width: 100%;
-            background: #252525; padding: 30px 20px; padding-bottom: 80px;
-            border-top-left-radius: 20px; border-top-right-radius: 20px;
-            transition: 0.3s; z-index: 100; box-shadow: 0 -5px 20px rgba(0,0,0,0.5);
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+            z-index: 3000; display: none; align-items: flex-end;
         }
-        #withdraw-modal.active { bottom: 0; }
+        .modal-content {
+            background: #18181b; width: 100%; padding: 30px 24px;
+            border-top-left-radius: 24px; border-top-right-radius: 24px;
+            border-top: 1px solid var(--border); animation: slideUp 0.3s;
+        }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
         /* Loader */
-        .overlay {
+        #loader {
             position: fixed; top:0; left:0; width:100%; height:100%;
-            background: rgba(0,0,0,0.9); z-index: 200; display: none;
+            background: #09090b; z-index: 5000; display: none;
             justify-content: center; align-items: center; flex-direction: column;
         }
+        .spinner {
+            width: 40px; height: 40px; border: 3px solid rgba(255,255,255,0.1);
+            border-top: 3px solid var(--primary); border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
     </style>
 </head>
 <body>
@@ -110,90 +195,152 @@
 <div class="app-container">
 
     <div id="auth-screen">
-        <div class="logo-box">
-            <i class="fas fa-coins"></i>
-            <h2>CashAdda</h2>
-        </div>
+        <div class="glass-panel">
+            <i class="fas fa-bolt" style="font-size: 50px; color: var(--primary); margin-bottom: 15px;"></i>
+            <h2 style="margin: 0 0 5px 0;">CashAdda</h2>
+            <p style="color: var(--text-gray); font-size: 13px; margin-bottom: 25px;">Premium Rewards App</p>
 
-        <div id="login-form" style="width:100%;">
-            <input type="number" id="loginMobile" class="input-field" placeholder="Mobile Number">
-            <input type="password" id="loginPin" class="input-field" placeholder="4-Digit PIN" maxlength="4">
-            <button class="btn-main" onclick="handleLogin()">LOGIN</button>
-            <div class="toggle-link" onclick="showRegister()">New here? <span>Create Account</span></div>
-        </div>
+            <div id="login-view">
+                <input type="number" id="loginMobile" class="input-box" placeholder="Mobile Number">
+                <input type="password" id="loginPin" class="input-box" placeholder="4-Digit PIN" maxlength="4">
+                <button class="btn-gradient" onclick="handleLogin()">Login Securely</button>
+                <p style="font-size:12px; color:var(--text-gray); margin-top:20px;">
+                    Don't have an account? <span style="color:var(--accent); cursor:pointer;" onclick="toggleAuth('register')">Register</span>
+                </p>
+            </div>
 
-        <div id="register-form" style="width:100%; display:none;">
-            <input type="text" id="regName" class="input-field" placeholder="Full Name">
-            <input type="number" id="regMobile" class="input-field" placeholder="Mobile Number (Your ID)">
-            <input type="number" id="regPin" class="input-field" placeholder="Set 4-Digit PIN" maxlength="4">
-            <input type="number" id="regRefCode" class="input-field" placeholder="Referral Code (Optional)" style="border:1px solid var(--primary);">
-            
-            <button class="btn-main" onclick="handleRegister()">REGISTER & EARN</button>
-            <div class="toggle-link" onclick="showLogin()">Already have account? <span>Login</span></div>
+            <div id="register-view" style="display:none;">
+                <input type="text" id="regName" class="input-box" placeholder="Full Name">
+                <input type="number" id="regMobile" class="input-box" placeholder="Mobile Number">
+                <input type="number" id="regPin" class="input-box" placeholder="Set 4-Digit PIN" maxlength="4">
+                <input type="number" id="regRef" class="input-box" placeholder="Referral Code (Optional)">
+                <button class="btn-gradient" onclick="handleRegister()">Create Account</button>
+                <p style="font-size:12px; color:var(--text-gray); margin-top:20px;">
+                    Already a member? <span style="color:var(--accent); cursor:pointer;" onclick="toggleAuth('login')">Login</span>
+                </p>
+            </div>
         </div>
     </div>
 
-    <div id="dashboard">
+    <div id="main-app">
         <div class="header">
             <div>
-                <span style="color:#888; font-size:12px;">Hello,</span><br>
-                <b id="userNameDisplay">User</b>
+                <div style="font-size:12px; color:var(--text-gray);">Good Morning,</div>
+                <div style="font-size:16px; font-weight:700;" id="userNameDisplay">User</div>
             </div>
-            <div onclick="refreshApp()" style="padding:10px;"><i class="fas fa-sync-alt"></i></div>
+            <div class="user-avatar" id="avatarInitial">U</div>
         </div>
 
-        <div class="balance-card">
-            <div style="font-size:14px; opacity:0.9;">TOTAL BALANCE</div>
-            <h1 style="font-size:42px; margin:10px 0;">₹ <span id="balanceDisplay">0.00</span></h1>
-            <button onclick="openWithdraw()" style="background:white; color:#F57C00; border:none; padding:8px 20px; border-radius:20px; font-weight:bold;">Withdraw</button>
-        </div>
-
-        <div class="refer-card">
-            <h3 style="margin:0; color:var(--primary);">🚀 Refer & Earn ₹5</h3>
-            <p style="font-size:12px; color:#aaa; margin:5px 0 15px;">Friend: ₹10 | You: ₹5</p>
-            <div style="font-size:12px;">Your Referral Code:</div>
-            <div class="refer-code-box" id="myRefCode">Loading...</div>
-            <button onclick="shareApp()" style="background:#25D366; color:white; border:none; padding:10px 20px; border-radius:5px; width:100%; font-weight:bold; font-size:16px;">
-                <i class="fab fa-whatsapp"></i> Share on WhatsApp
-            </button>
-        </div>
-
-        <div style="padding:0 20px; font-weight:bold; color:#777; font-size:14px; margin-bottom:10px;">HOT TASKS</div>
-        
-        <div class="task-item" onclick="doTask('https://google.com', 5.00)">
-            <i class="fab fa-android" style="font-size:28px; color:var(--green); margin-right:15px;"></i>
-            <div>
-                <b>Install Rummy</b><br>
-                <span style="font-size:11px; color:#aaa;">Register & Add Cash</span>
+        <div id="page-home" class="page-section active-page">
+            <div class="balance-card">
+                <div style="font-size:12px; opacity:0.8;">TOTAL WALLET BALANCE</div>
+                <div class="balance-amount">₹ <span id="balanceDisplay">0.00</span></div>
+                <button class="withdraw-btn" onclick="openWithdraw()">Withdraw Funds</button>
             </div>
-            <div class="reward-badge">+ ₹5.0</div>
-        </div>
 
-        <div class="task-item" onclick="doTask('https://google.com', 0.50)">
-            <i class="fas fa-play" style="font-size:24px; color:red; margin-right:15px;"></i>
-            <div>
-                <b>Watch Video</b><br>
-                <span style="font-size:11px; color:#aaa;">30 Seconds</span>
+            <div class="section-title">Today's Hot Tasks</div>
+            <div class="task-list">
+                <div class="task-card" onclick="doTask('https://google.com', 5)">
+                    <div class="task-icon" style="color: #22c55e;"><i class="fab fa-whatsapp"></i></div>
+                    <div class="task-info">
+                        <h4>Join WhatsApp Group</h4>
+                        <p>Join & Stay for 10 min</p>
+                    </div>
+                    <div class="task-reward">+ ₹5</div>
+                </div>
+
+                <div class="task-card" onclick="doTask('https://google.com', 8)">
+                    <div class="task-icon" style="color: #3b82f6;"><i class="fab fa-telegram"></i></div>
+                    <div class="task-info">
+                        <h4>Join Telegram</h4>
+                        <p>Subscribe Channel</p>
+                    </div>
+                    <div class="task-reward">+ ₹8</div>
+                </div>
+
+                <div class="task-card" onclick="doTask('https://google.com', 0.5)">
+                    <div class="task-icon" style="color: #ec4899;"><i class="fas fa-play"></i></div>
+                    <div class="task-info">
+                        <h4>Watch Ad</h4>
+                        <p>30 Seconds Video</p>
+                    </div>
+                    <div class="task-reward">+ ₹0.5</div>
+                </div>
             </div>
-            <div class="reward-badge">+ ₹0.5</div>
         </div>
 
+        <div id="page-earn" class="page-section">
+            <div style="padding: 24px;">
+                <h2 style="margin-top:0;">More Ways to Earn</h2>
+                <div class="task-card" onclick="doTask('https://google.com', 50)">
+                    <div class="task-icon" style="color: #f59e0b;"><i class="fas fa-gamepad"></i></div>
+                    <div class="task-info">
+                        <h4>Play Ludo Supreme</h4>
+                        <p>Register & Deposit</p>
+                    </div>
+                    <div class="task-reward">+ ₹50</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-refer" class="page-section">
+            <div class="refer-card">
+                <img src="https://cdn-icons-png.flaticon.com/512/3893/3893069.png" width="80" style="margin-bottom:10px;">
+                <h3>Refer & Earn</h3>
+                <p style="color:var(--text-gray); font-size:13px;">Invite friends and earn ₹5 per referral. Your friend gets ₹10 bonus.</p>
+                <div class="ref-code" id="myRefCode">Loading...</div>
+                <button class="btn-gradient" onclick="shareApp()"><i class="fab fa-whatsapp"></i> Share Now</button>
+            </div>
+        </div>
+
+        <div id="page-profile" class="page-section">
+            <div style="text-align:center; padding: 40px 20px;">
+                <div class="user-avatar" style="width:80px; height:80px; font-size:30px; margin:0 auto 15px auto;">U</div>
+                <h2 id="profileName">User Name</h2>
+                <p style="color:var(--text-gray);" id="profilePhone">+91 XXXXX XXXXX</p>
+                
+                <div style="margin-top:30px; background:var(--surface); border-radius:16px;">
+                    <div style="padding:15px; border-bottom:1px solid var(--border);" onclick="openWithdraw()">Withdraw History</div>
+                    <div style="padding:15px; border-bottom:1px solid var(--border);">Terms & Conditions</div>
+                    <div style="padding:15px; border-bottom:1px solid var(--border);">Privacy Policy</div>
+                    <div style="padding:15px; color:var(--accent);" onclick="location.reload()">Log Out</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="bottom-nav" id="bottomNav" style="display:none;">
+        <div class="nav-item active" onclick="navTo('home', this)">
+            <i class="fas fa-home"></i> Home
+        </div>
+        <div class="nav-item" onclick="navTo('earn', this)">
+            <i class="fas fa-layer-group"></i> Earn
+        </div>
+        <div class="nav-item" onclick="navTo('refer', this)">
+            <i class="fas fa-user-plus"></i> Refer
+        </div>
+        <div class="nav-item" onclick="navTo('profile', this)">
+            <i class="fas fa-user"></i> Profile
+        </div>
     </div>
 
     <div id="withdraw-modal">
-        <h3 style="margin-top:0;">Withdraw Money</h3>
-        <p style="font-size:12px; color:#aaa;">Minimum Withdrawal: ₹500</p>
-        <input type="text" id="upiInput" class="input-field" placeholder="Enter UPI ID">
-        <input type="number" id="amountInput" class="input-field" placeholder="Amount (e.g. 500)">
-        <div style="display:flex; gap:10px; margin-top:15px;">
-            <button onclick="closeWithdraw()" style="flex:1; background:#333; color:white; border:none; padding:15px; border-radius:10px;">Cancel</button>
-            <button onclick="processWithdraw()" style="flex:1; background:var(--primary); color:white; border:none; padding:15px; border-radius:10px; font-weight:bold;">Transfer</button>
+        <div class="modal-content">
+            <h3>Withdraw Money</h3>
+            <p style="color:var(--text-gray); font-size:13px; margin-bottom:20px;">Minimum limit: ₹500</p>
+            
+            <input type="text" id="upiInput" class="input-box" placeholder="Enter UPI ID (e.g. 987@paytm)">
+            <input type="number" id="amountInput" class="input-box" placeholder="Amount (e.g. 500)">
+            
+            <button class="btn-gradient" onclick="processWithdraw()">Transfer to Bank</button>
+            <button style="width:100%; background:transparent; border:none; color:var(--text-gray); padding:15px; margin-top:10px;" onclick="closeWithdraw()">Cancel</button>
         </div>
     </div>
 
-    <div class="overlay" id="loader">
-        <i class="fas fa-circle-notch fa-spin" style="font-size:40px; color:var(--primary);"></i>
-        <p style="margin-top:15px;" id="loaderText">Please wait...</p>
+    <div id="loader">
+        <div class="spinner"></div>
+        <p style="margin-top:20px; color:var(--text-gray); font-size:12px;">Processing...</p>
     </div>
 
 </div>
@@ -202,7 +349,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, increment, collection, addDoc } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
 
-    // --- AAPKI FIREBASE CONFIG ---
+    // --- 🔴 PASTE YOUR FIREBASE CONFIG HERE 🔴 ---
     const firebaseConfig = {
       apiKey: "AIzaSyCQbjOqAKDyi-XG6KQsj_QDMqNq1OxeiA4",
       authDomain: "cashadda-e9e1e.firebaseapp.com",
@@ -216,138 +363,141 @@
     const db = getFirestore(app);
     let currentUserPhone = null;
 
-    // --- 🔴 SETTINGS: YAHAN LINKS UPDATE KARO 🔴 ---
-    const APP_DOWNLOAD_LINK = "https://drive.google.com/YOUR_APP_LINK"; 
-    const POPUP_AD_LINK = "https://google.com"; // 🔴 Yahan Popup Ad Link Dalein
+    // Settings
+    const APP_LINK = "https://drive.google.com/YOUR_LINK";
+    const POPUP_AD = "https://google.com"; // Your Ad Link
 
-    // UI Toggles
-    window.showRegister = () => { document.getElementById('login-form').style.display='none'; document.getElementById('register-form').style.display='block'; }
-    window.showLogin = () => { document.getElementById('register-form').style.display='none'; document.getElementById('login-form').style.display='block'; }
-    window.closeWithdraw = () => { document.getElementById('withdraw-modal').classList.remove('active'); }
-
-    // --- 1. POPUP AD FUNCTION ---
-    function showPopupAd() {
-        window.open(POPUP_AD_LINK, '_blank');
+    // Navigation Logic
+    window.navTo = function(page, el) {
+        // Hide all pages
+        document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active-page'));
+        // Show selected page
+        document.getElementById('page-' + page).classList.add('active-page');
+        
+        // Update Bottom Nav UI
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        el.classList.add('active');
     }
 
-    // --- 2. LOGIN LOGIC ---
+    // UI Toggles
+    window.toggleAuth = (view) => {
+        if(view === 'register') {
+            document.getElementById('login-view').style.display='none';
+            document.getElementById('register-view').style.display='block';
+        } else {
+            document.getElementById('register-view').style.display='none';
+            document.getElementById('login-view').style.display='block';
+        }
+    }
+    window.openWithdraw = () => { document.getElementById('withdraw-modal').style.display='flex'; showAd(); }
+    window.closeWithdraw = () => { document.getElementById('withdraw-modal').style.display='none'; }
+    window.showAd = () => { window.open(POPUP_AD, '_blank'); }
+
+    // --- LOGIN ---
     window.handleLogin = async function() {
         const mobile = document.getElementById('loginMobile').value;
         const pin = document.getElementById('loginPin').value;
-        if(!mobile || !pin) { alert("Fill all details"); return; }
-        document.getElementById('loader').style.display = 'flex';
-
-        const userRef = doc(db, "users", mobile);
-        const userSnap = await getDoc(userRef);
-
-        if(userSnap.exists() && userSnap.data().pin === pin) {
-            currentUserPhone = mobile;
-            document.getElementById('userNameDisplay').innerText = userSnap.data().name;
-            document.getElementById('balanceDisplay').innerText = userSnap.data().balance.toFixed(2);
-            document.getElementById('myRefCode').innerText = mobile;
-
-            document.getElementById('auth-screen').style.display = 'none';
-            document.getElementById('dashboard').style.display = 'block';
-            
-            showPopupAd();
+        if(!mobile || !pin) { alert("Details incomplete"); return; }
+        
+        document.getElementById('loader').style.display='flex';
+        const snap = await getDoc(doc(db, "users", mobile));
+        
+        if(snap.exists() && snap.data().pin === pin) {
+            setupDashboard(snap.data());
         } else {
-            alert("Invalid Mobile or PIN");
+            alert("Wrong Mobile or PIN");
         }
-        document.getElementById('loader').style.display = 'none';
+        document.getElementById('loader').style.display='none';
     }
 
-    // --- 3. REGISTER LOGIC ---
+    // --- REGISTER ---
     window.handleRegister = async function() {
         const name = document.getElementById('regName').value;
         const mobile = document.getElementById('regMobile').value;
         const pin = document.getElementById('regPin').value;
-        const refCode = document.getElementById('regRefCode').value;
-
+        const ref = document.getElementById('regRef').value;
+        
         if(!name || mobile.length < 10 || pin.length !== 4) { alert("Invalid details"); return; }
-        document.getElementById('loader').style.display = 'flex';
+        document.getElementById('loader').style.display='flex';
 
         const userRef = doc(db, "users", mobile);
-        const userSnap = await getDoc(userRef);
+        const snap = await getDoc(userRef);
 
-        if(userSnap.exists()) {
-            document.getElementById('loader').style.display = 'none';
-            alert("Account exists! Login.");
-            showLogin();
+        if(snap.exists()) {
+            alert("Account exists. Login.");
+            toggleAuth('login');
         } else {
-            let initialBalance = 0;
-            let referredBy = "none";
-
-            if(refCode && refCode.length >= 10) {
-                const refUserRef = doc(db, "users", refCode);
-                const refSnap = await getDoc(refUserRef);
+            let bal = 0;
+            if(ref && ref.length >= 10) {
+                const refSnap = await getDoc(doc(db, "users", ref));
                 if(refSnap.exists()) {
-                    initialBalance = 10;
-                    referredBy = refCode;
-                    await updateDoc(refUserRef, { balance: increment(5) });
+                    bal = 10;
+                    await updateDoc(doc(db, "users", ref), { balance: increment(5) });
                 }
             }
-
-            await setDoc(userRef, {
-                name: name, mobile: mobile, pin: pin,
-                balance: initialBalance, referredBy: referredBy, joined: new Date()
-            });
-
-            document.getElementById('loader').style.display = 'none';
-            alert("Account Created! You got ₹" + initialBalance);
-            showLogin();
+            const newUser = { name, mobile, pin, balance: bal, joined: new Date() };
+            await setDoc(userRef, newUser);
+            alert("Account Created! Login Now.");
+            toggleAuth('login');
         }
+        document.getElementById('loader').style.display='none';
     }
 
-    // --- 4. WITHDRAWAL LOGIC ---
-    window.openWithdraw = () => { 
-        showPopupAd();
-        document.getElementById('withdraw-modal').classList.add('active'); 
+    // Setup Dashboard Data
+    function setupDashboard(data) {
+        currentUserPhone = data.mobile;
+        document.getElementById('auth-screen').style.display='none';
+        document.getElementById('main-app').style.display='block';
+        document.getElementById('bottomNav').style.display='flex';
+
+        document.getElementById('userNameDisplay').innerText = data.name;
+        document.getElementById('profileName').innerText = data.name;
+        document.getElementById('profilePhone').innerText = '+91 ' + data.mobile;
+        document.getElementById('avatarInitial').innerText = data.name.charAt(0).toUpperCase();
+        document.getElementById('balanceDisplay').innerText = data.balance.toFixed(2);
+        document.getElementById('myRefCode').innerText = data.mobile;
+        
+        showAd(); // Popup Ad on Login
     }
 
-    window.processWithdraw = async function() {
-        const amount = parseFloat(document.getElementById('amountInput').value);
-        const upi = document.getElementById('upiInput').value;
-        const currentBal = parseFloat(document.getElementById('balanceDisplay').innerText);
-
-        if(!upi) { alert("Enter UPI ID"); return; }
-        if(amount < 500) { alert("Min Withdrawal ₹500"); return; }
-        if(amount > currentBal) { alert("Insufficient Balance"); return; }
-
-        document.getElementById('loader').style.display = 'flex';
-        const userRef = doc(db, "users", currentUserPhone);
-        await updateDoc(userRef, { balance: increment(-amount) });
-        await addDoc(collection(db, "withdrawals"), {
-            mobile: currentUserPhone, amount: amount, upi: upi, status: "Pending", time: new Date()
-        });
-        const snap = await getDoc(userRef);
-        document.getElementById('balanceDisplay').innerText = snap.data().balance.toFixed(2);
-        document.getElementById('loader').style.display = 'none';
-        closeWithdraw();
-        alert("Withdrawal Request Sent!");
-    }
-
-    // --- 5. TASKS & SHARE ---
+    // --- TASKS ---
     window.doTask = async function(link, reward) {
-        window.open(link, '_blank'); 
-        document.getElementById('loader').style.display = 'flex';
+        window.open(link, '_blank');
+        document.getElementById('loader').style.display='flex';
         setTimeout(async () => {
-             const userRef = doc(db, "users", currentUserPhone);
-             await updateDoc(userRef, { balance: increment(reward) });
-             const snap = await getDoc(userRef);
+             const ref = doc(db, "users", currentUserPhone);
+             await updateDoc(ref, { balance: increment(reward) });
+             const snap = await getDoc(ref);
              document.getElementById('balanceDisplay').innerText = snap.data().balance.toFixed(2);
-             document.getElementById('loader').style.display = 'none';
-             alert("Task Completed! Money Added.");
-        }, 8000); 
+             document.getElementById('loader').style.display='none';
+             alert("Task Completed!");
+        }, 8000);
+    }
+
+    // --- WITHDRAW ---
+    window.processWithdraw = async function() {
+        const amt = parseFloat(document.getElementById('amountInput').value);
+        const upi = document.getElementById('upiInput').value;
+        const bal = parseFloat(document.getElementById('balanceDisplay').innerText);
+        
+        if(!upi || amt < 500 || amt > bal) { alert("Check details/balance"); return; }
+        
+        document.getElementById('loader').style.display='flex';
+        const ref = doc(db, "users", currentUserPhone);
+        await updateDoc(ref, { balance: increment(-amt) });
+        await addDoc(collection(db, "withdrawals"), { mobile: currentUserPhone, amount: amt, upi: upi, status: "Pending" });
+        
+        const snap = await getDoc(ref);
+        document.getElementById('balanceDisplay').innerText = snap.data().balance.toFixed(2);
+        
+        document.getElementById('loader').style.display='none';
+        closeWithdraw();
+        alert("Request Sent!");
     }
 
     window.shareApp = function() {
-        const message = `🔥 *CashAdda* se paise kamao!\nRefer Code: *${currentUserPhone}*\nGet ₹10 Bonus!\n👇 Download:\n${APP_DOWNLOAD_LINK}`;
-        window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
-    }
-    
-    window.refreshApp = function() {
-        showPopupAd();
-        location.reload();
+        const msg = `🔥 Use CashAdda & Earn Money!\nCode: *${currentUserPhone}*\nGet ₹10 Bonus: ${APP_LINK}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 </script>
 
